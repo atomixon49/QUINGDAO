@@ -399,6 +399,31 @@ function initProjects() {
 
   gsap.to("#pagination-projects", { y: 0, opacity: 1, ease: projectEase, delay: startDelay });
   gsap.to(detailsActive, { opacity: 1, x: 0, ease: projectEase, delay: startDelay });
+
+  // Wire up buttons and arrows once DOM is set
+  const repoUrl = document.body.getAttribute('data-repo-url') || 'https://github.com/';
+  const discoverBtns = projectsSection.querySelectorAll('.discover-projects');
+  discoverBtns.forEach(btn => btn.addEventListener('click', () => {
+    window.open(repoUrl, '_blank', 'noopener,noreferrer');
+  }));
+
+  const bmKey = 'bookmark-projects-active';
+  const bookmarkBtns = projectsSection.querySelectorAll('.bookmark-projects');
+  const saved = sessionStorage.getItem(bmKey) === '1';
+  bookmarkBtns.forEach(btn => {
+    if (saved) btn.classList.add('active');
+    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      const now = !btn.classList.contains('active');
+      bookmarkBtns.forEach(b => { b.classList.toggle('active', now); b.setAttribute('aria-pressed', now ? 'true' : 'false'); });
+      sessionStorage.setItem(bmKey, now ? '1' : '0');
+    });
+  });
+
+  const arrowLeft = projectsSection.querySelector('.arrow-left-projects');
+  const arrowRight = projectsSection.querySelector('.arrow-right-projects');
+  if (arrowRight) arrowRight.addEventListener('click', () => { stepProjects(); });
+  if (arrowLeft) arrowLeft.addEventListener('click', () => { stepProjectsPrev(); });
 }
 
 function stepProjects() {
@@ -498,6 +523,15 @@ function stepProjects() {
   });
 }
 
+// Ir al slide anterior reutilizando la animación de stepProjects (rotación inversa doble + paso adelante)
+function stepProjectsPrev() {
+  return new Promise((resolve) => {
+    projectOrder.unshift(projectOrder.pop());
+    projectOrder.unshift(projectOrder.pop());
+    stepProjects().then(resolve);
+  });
+}
+
 async function loopProjects() {
   await animateProjects(".indicator-projects", 2, { x: 0 });
   await animateProjects(".indicator-projects", 0.8, { x: window.innerWidth, delay: 0.3 });
@@ -517,9 +551,7 @@ if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', () => {
   const brand = document.getElementById('brand-unir');
   const overlay = document.getElementById('intro-overlay');
-  if (!brand || !overlay) return;
-
-  const center = overlay.querySelector('.intro-center');
+  const center = overlay ? overlay.querySelector('.intro-center') : null;
   const scene2 = document.getElementById('scene2');
   const white = document.getElementById('white-overlay');
   const ring = overlay.querySelector('.intro-ring');
@@ -527,14 +559,30 @@ document.addEventListener('DOMContentLoaded', () => {
   let spinRingAnim = null;
   let spinMedalAnim = null;
   let parallaxOn = false;
+  let rafId = null;
+  // Parallax state (targets and current values)
+  const tgt = { skyX:0, skyY:0, cityX:0, cityY:0, titleX:0, titleY:0, cloudX:0, cloudY:0 };
+  const cur = { skyX:0, skyY:0, cityX:0, cityY:0, titleX:0, titleY:0, cloudX:0, cloudY:0 };
 
-  function crossSceneTransition(switchSceneFn) {
+  function crossSceneTransition(switchSceneFn, instant = true) {
     if (!white) { switchSceneFn(); return; }
-    white.classList.add('show');
-    setTimeout(() => {
+    if (instant) {
+      // Ocultar de inmediato el hero
+      white.classList.add('instant');
       switchSceneFn();
-      setTimeout(() => white.classList.remove('show'), 80);
-    }, 420);
+      // Convertir a transición suave de salida
+      setTimeout(() => {
+        white.classList.remove('instant');
+        white.classList.add('show');
+        setTimeout(() => white.classList.remove('show'), 350);
+      }, 20);
+    } else {
+      white.classList.add('show');
+      setTimeout(() => {
+        switchSceneFn();
+        setTimeout(() => white.classList.remove('show'), 80);
+      }, 420);
+    }
   }
 
   function resetParallaxVars() {
@@ -551,15 +599,102 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!scene2) return;
     const w = window.innerWidth || 1;
     const h = window.innerHeight || 1;
-    const nx = (e.clientX - w / 2) / w; // -0.5..0.5
+    const nx = (e.clientX - w / 2) / w; // -0.5..0.5 aprox
     const ny = (e.clientY - h / 2) / h;
-    // Multipliers (px)
-    const skyX = -nx * 8, skyY = -ny * 6;     // fondo, leve y opuesto
-    const cityX = -nx * 12, cityY = -ny * 10;  // medio
-    const titleX = nx * 10, titleY = ny * 8;   // frente, sigue al mouse
-    const cloudX = nx * 16, cloudY = ny * 10;  // nubes, más marcado
+    // Objetivos (px)
+    tgt.skyX = -nx * 10;  tgt.skyY = -ny * 8;   // fondo, leve y opuesto
+    tgt.cityX = -nx * 18; tgt.cityY = -ny * 14; // ciudad, medio
+    tgt.titleX = nx * 14; tgt.titleY = ny * 10; // título, más cercano
+    tgt.cloudX = nx * 24; tgt.cloudY = ny * 14; // nubes, más marcado
+  }
+
+  function stepParallax() {
+    if (!scene2) return;
+    const damp = 0.12; // suavizado
+    // Lerp
+    cur.skyX += (tgt.skyX - cur.skyX) * damp; cur.skyY += (tgt.skyY - cur.skyY) * damp;
+    cur.cityX += (tgt.cityX - cur.cityX) * damp; cur.cityY += (tgt.cityY - cur.cityY) * damp;
+    cur.titleX += (tgt.titleX - cur.titleX) * damp; cur.titleY += (tgt.titleY - cur.titleY) * damp;
+    cur.cloudX += (tgt.cloudX - cur.cloudX) * damp; cur.cloudY += (tgt.cloudY - cur.cloudY) * damp;
+    // Escribir variables CSS
     const s = scene2.style;
-    s.setProperty('--px-sky', `${skyX}px`); s.setProperty('--py-sky', `${skyY}px`);
-    s.setProperty('--px-city', `${cityX}px`); s.setProperty('--py-city', `${cityY}px`);
-    s.setProperty('--px-title', `${titleX}px`); s.setProperty('--py-title', `${titleY}px`);
-    s.setProperty('--px-cloudL', `${cloudX}px`
+    s.setProperty('--px-sky', `${cur.skyX.toFixed(2)}px`); s.setProperty('--py-sky', `${cur.skyY.toFixed(2)}px`);
+    s.setProperty('--px-city', `${cur.cityX.toFixed(2)}px`); s.setProperty('--py-city', `${cur.cityY.toFixed(2)}px`);
+    s.setProperty('--px-title', `${cur.titleX.toFixed(2)}px`); s.setProperty('--py-title', `${cur.titleY.toFixed(2)}px`);
+    s.setProperty('--px-cloudL', `${cur.cloudX.toFixed(2)}px`); s.setProperty('--py-cloudL', `${cur.cloudY.toFixed(2)}px`);
+    s.setProperty('--px-cloudR', `${cur.cloudX.toFixed(2)}px`); s.setProperty('--py-cloudR', `${cur.cloudY.toFixed(2)}px`);
+    rafId = requestAnimationFrame(stepParallax);
+  }
+
+  function startParallax() {
+    if (parallaxOn) return; parallaxOn = true;
+    window.addEventListener('mousemove', onParallaxMove);
+    if (!rafId) rafId = requestAnimationFrame(stepParallax);
+  }
+
+  function stopParallax() {
+    if (!parallaxOn) return; parallaxOn = false;
+    window.removeEventListener('mousemove', onParallaxMove);
+    resetParallaxVars();
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  if (brand && overlay) {
+    brand.addEventListener('click', () => {
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => overlay.classList.add('hint'), 1200);
+    });
+  }
+
+  // Mostrar Intro (medallón + dragones) automáticamente al cargar
+  if (overlay) {
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => overlay.classList.add('hint'), 1200);
+  }
+
+  if (center && overlay) {
+    center.addEventListener('click', () => {
+      // Evitar parpadeo al cambiar de animaciones CSS
+      overlay.classList.remove('hint');
+      // Iniciar giros continuos con Web Animations API (más suave y sin cortes)
+      if (ring && !spinRingAnim) {
+        spinRingAnim = ring.animate([
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(360deg)' }
+        ], { duration: 1200, iterations: Infinity, easing: 'linear' });
+      }
+      if (medal && !spinMedalAnim) {
+        spinMedalAnim = medal.animate([
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(-360deg)' }
+        ], { duration: 1200, iterations: Infinity, easing: 'linear' });
+      }
+      // Después de un breve giro, transición blanca y cambiar a la escena 2
+      setTimeout(() => {
+        crossSceneTransition(() => {
+          if (overlay) overlay.classList.remove('active');
+          if (spinRingAnim) { spinRingAnim.cancel(); spinRingAnim = null; }
+          if (spinMedalAnim) { spinMedalAnim.cancel(); spinMedalAnim = null; }
+          if (scene2) {
+            scene2.classList.add('active');
+            startParallax();
+          }
+        }, true);
+      }, 700);
+    });
+  }
+  // Cerrar escena 2 con flash y volver al hero
+  if (scene2) {
+    scene2.addEventListener('click', () => {
+      crossSceneTransition(() => {
+        scene2.classList.remove('active');
+        stopParallax();
+        document.body.style.overflow = '';
+      }, true);
+    });
+  }
+
+  // (Eliminado) Autostart Scene 2: ahora se inicia con el medallón
+});
