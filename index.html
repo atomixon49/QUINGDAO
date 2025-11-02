@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./img/logo-quingdao.ico">
+    <title>Blog Chino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="m-0 p-0 bg-black text-white">
+    <div id="page-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-red-950 via-red-900 to-black">
+        <span class="loader-text text-3xl sm:text-4xl uppercase text-amber-400">Cargando</span>
+    </div>
+
+    <div class="hero relative h-screen w-full overflow-hidden">
+        <div class="absolute inset-0 bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1470');"></div>
+        <div class="absolute inset-0 z-10 bg-gradient-to-r from-red-950/90 via-red-900/75 to-red-900/50"></div>
+
+        <div class="relative z-20 w-full h-full flex items-center">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
+                    <div class="hero-copy space-y-3 order-2 lg:order-1">
+                        <h1 class="title-cn text-6xl sm:text-7xl md:text-8xl font-black uppercase tracking-wide reveal-1">Actividad 1</h1>
+                        <p class="subtitle-cn text-3xl sm:text-4xl md:text-5xl reveal-2">Creación de blog</p>
+                        <p class="subtitle-cn text-2xl sm:text-3xl md:text-4xl reveal-3">Desarrollo de aplicaciones en red</p>
+                        <p id="brand-unir" class="brand text-2xl sm:text-3xl md:text-4xl tracking-widest reveal-4 cursor-pointer select-none">UNIR</p>
+                    </div>
+
+                    <div class="hero-art relative order-1 lg:order-2 flex justify-center lg:justify-end">
+                        <div class="shape" aria-hidden="true"></div>
+                        <img src="./img/caballo.png" alt="Caballo" class="horse relative z-10 w-[260px] sm:w-[320px] md:w-[380px] lg:w-[460px] drop-shadow-2xl"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="inspiracion" class="inspo-scroller bg-black">
+        <div class="inspo-viewport relative">
+            <div id="inspo-azul" class="inspo-section theme-azul layout-left">
+                <div class="inspo-content">
+                    <div class="inspo-inner">
+                        <img src="./img/mujer-azul.png" alt="Mujer azul" class="inspo-img">
+                        <div class="inspo-text-container">
+                            <div class="inspo-text-left">
+                                <h2 class="inspo-title">Elegancia Azul</h2>
+                                <p class="inspo-desc">La serenidad del azul representa la profundidad del océano y la vastedad del cielo. En la cultura china, simboliza la inmortalidad y la sabiduría ancestral.</p>
+                            </div>
+                            <div class="inspo-text-right">
+                                <p class="inspo-quote">"El azul es el color de la calma infinita, donde el espíritu encuentra su paz."</p>
+                            </div>
+                        </div>
+                        <div class="inspo-deco-cn side-right" aria-hidden="true">我爱你，玫瑰</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inspo-rojo" class="inspo-section theme-rojo layout-right">
+                <div class="inspo-content">
+                    <div class="inspo-inner">
+                        <img src="./img/red-dragon.png" alt="Dragón rojo" class="inspo-img">
+                        <div class="inspo-text-container">
+                            <div class="inspo-text-left">
+                                <h2 class="inspo-title">Poder del Dragón</h2>
+                                <p class="inspo-desc">El dragón rojo encarna la fuerza vital y el poder imperial. Símbolo de buena fortuna, representa la energía yang y la prosperidad eterna.</p>
+                            </div>
+                            <div class="inspo-text-right">
+                                <p class="inspo-quote">"En cada escama del dragón reside la historia de mil dinastías."</p>
+                            </div>
+                        </div>
+                        <div class="inspo-deco-cn side-left" aria-hidden="true">向日葵因你的爱而盛开</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inspo-amarillo" class="inspo-section theme-amarillo layout-left">
+                <div class="inspo-content">
+                    <div class="inspo-inner">
+                        <img src="./img/lampara-amarillo.png" alt="Lámpara amarilla" class="inspo-img">
+                        <div class="inspo-text-container">
+                            <div class="inspo-text-left">
+                                <h2 class="inspo-title">Luz del Farol</h2>
+                                <p class="inspo-desc">Los faroles dorados iluminan las noches festivas, guiando a las almas y celebrando la unión familiar. Representan esperanza y renovación.</p>
+                            </div>
+                            <div class="inspo-text-right">
+                                <p class="inspo-quote">"Una luz en la oscuridad vale más que mil promesas al amanecer."</p>
+                            </div>
+                        </div>
+                        <div class="inspo-deco-cn side-right" aria-hidden="true">星河为你而明</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inspo-naranja" class="inspo-section theme-naranja layout-right">
+                <div class="inspo-content">
+                    <div class="inspo-inner">
+                        <img src="./img/tigre-orange.png" alt="Tigre naranja" class="inspo-img">
+                        <div class="inspo-text-container">
+                            <div class="inspo-text-left">
+                                <h2 class="inspo-title">Espíritu del Tigre</h2>
+                                <p class="inspo-desc">El tigre naranja simboliza valentía y protección. Guardián de las montañas, representa el coraje inquebrantable y la nobleza del guerrero.</p>
+                            </div>
+                            <div class="inspo-text-right">
+                                <p class="inspo-quote">"El rugido del tigre resuena en el corazón de los valientes."</p>
+                            </div>
+                        </div>
+                        <div class="inspo-deco-cn side-left" aria-hidden="true">风起有你，花开有声</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="hecho" class="made-section relative ">
+        <div class="made-bg absolute inset-0 -z-10"></div>
+
+        <!-- Portón/cortinas a pantalla completa -->
+        <div class="doors-container">
+            <!-- Cortina/Puerta Izquierda -->
+            <div class="door door-left">
+                <div class="door-pattern"></div>
+            </div>
+            
+            <!-- Cortina/Puerta Derecha -->
+            <div class="door door-right">
+                <div class="door-pattern"></div>
+            </div>
+            
+            <!-- Dragón Izquierdo (mirando al centro) -->
+            <img src="./img/dragon-blocker.png" alt="Dragón" class="dragon dragon-left" />
+            
+            <!-- Dragón Derecho (mirando al centro) -->
+            <img src="./img/dragon-blocker.png" alt="Dragón" class="dragon dragon-right" />
+            
+            <!-- Medallón Central (dos aros) -->
+            <div class="medallon-center" role="button" aria-label="Haz click para revelar herramientas">
+                <img src="./img/circulo-2.png" alt="Círculo exterior" class="ring-img ring-back" />
+                <img src="./img/ciriculo-1.png" alt="Círculo interior" class="ring-img ring-front" />
+            </div>
+        </div>
+
+        <!-- Título arriba del portón -->
+        <div class="made-titlebar">
+            <h2 id="made-title" class="text-center text-5xl sm:text-6xl md:text-7xl font-black tracking-wide title-cn">Con qué fue hecho</h2>
+        </div>
+
+        <!-- Herramientas centradas detrás del portón -->
+        <div class="tools-grid">
+            <div class="tool">
+                <img src="./img/html.png" alt="HTML" class="tool-img" loading="lazy">
+                <span>HTML</span>
+            </div>
+            <div class="tool">
+                <img src="./img/css.png" alt="CSS" class="tool-img" loading="lazy">
+                <span>CSS</span>
+            </div>
+            <div class="tool">
+                <img src="./img/javascript.png" alt="JavaScript" class="tool-img" loading="lazy">
+                <span>JavaScript</span>
+            </div>
+            <div class="tool">
+                <img src="./img/github.png" alt="Git" class="tool-img" loading="lazy">
+                <span>Git</span>
+            </div>
+            <div class="tool">
+                <img src="./img/tailwind.png" alt="Tailwind CSS" class="tool-img" loading="lazy">
+                <span>Tailwind</span>
+            </div>
+        </div>
+    </section>
+    <section id="galeria" class="gallery-section relative">
+        <div class="gallery-section-bg"></div>
+        <div class="container mx-auto px-6 py-20">
+            <h2 class="text-center text-5xl sm:text-6xl md:text-7xl font-black tracking-wide title-cn mb-16">Galería Visual</h2>
+            
+            <div class="gallery-expandable">
+                <div class="gallery-box">
+                    <img src="./img/g-1.jpg" alt="Shanghái">
+                    <span>Shanghái</span>
+                </div>
+                <div class="gallery-box">
+                    <img src="./img/g-2.jpg" alt="Templos">
+                    <span>Templos</span>
+                </div>
+                <div class="gallery-box">
+                    <img src="./img/g-3.jpg" alt="Mercados">
+                    <span>Mercados</span>
+                </div>
+                <div class="gallery-box">
+                    <img src="./img/g-4.jpg" alt="Montañas">
+                    <span>Montañas</span>
+                </div>
+                <div class="gallery-box">
+                    <img src="./img/g-5.jpg" alt="Caligrafía">
+                    <span>Caligrafía</span>
+                </div>
+                <div class="gallery-box">
+                    <img src="./img/g-6.jpg" alt="Cultura">
+                    <span>Cultura</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-text-section text-white relative">
+        <video class="bg-video" src="./img/fondo1.mp4" autoplay muted loop playsinline></video>
+        <div class="red-overlay"></div>
+        <div class="mask-wrap-qt mx-auto">
+            <video class="masked-video" src="./img/fondo2.mp4" autoplay muted loop playsinline></video>
+            <!-- SVG oculto con máscara para usar desde CSS (-webkit-mask: url(#mask-qt)) -->
+            <svg width="0" height="0" aria-hidden="true" focusable="false">
+                <defs>
+                    <mask id="mask-qt" maskUnits="userSpaceOnUse" x="0" y="0" width="1800" height="420">
+                        <rect x="0" y="0" width="1800" height="420" fill="black" />
+                        <text x="900" y="52%" fill="white" dominant-baseline="middle" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="340" letter-spacing="12">QINGDAO</text>
+                    </mask>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <section id="proyectos" class="projects-section relative">
+        <div class="gallery-section-bg"></div>
+        <div class="indicator-projects"></div>
+        
+        <div id="projects-demo"></div>
+
+        <div class="details-projects" id="details-projects-even">
+            <div class="place-box-projects">
+                <div class="text-projects">GitHub Repository</div>
+            </div>
+            <div class="title-box-projects-1"><div class="title-projects-1">BLOG</div></div>
+            <div class="title-box-projects-2"><div class="title-projects-2">CHINO</div></div>
+            <div class="desc-projects">
+                Sitio web inspirado en la cultura china con efectos scroll-driven y animaciones interactivas. Implementado con HTML5, CSS3 y JavaScript vanilla.
+            </div>
+            <div class="cta-projects">
+                <button class="bookmark-projects">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" d="M6.32 2.577a49.255 49.255 0 0111.36 0c1.497.174 2.57 1.46 2.57 2.93V21a.75.75 0 01-1.085.67L12 18.089l-7.165 3.583A.75.75 0 013.75 21V5.507c0-1.47 1.073-2.756 2.57-2.93z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+                <button class="discover-projects">Ver en GitHub</button>
+            </div>
+        </div>
+
+        <div class="details-projects" id="details-projects-odd">
+            <div class="place-box-projects">
+                <div class="text-projects">GitHub Repository</div>
+            </div>
+            <div class="title-box-projects-1"><div class="title-projects-1">BLOG</div></div>
+            <div class="title-box-projects-2"><div class="title-projects-2">CHINO</div></div>
+            <div class="desc-projects">
+                Sitio web inspirado en la cultura china con efectos scroll-driven y animaciones interactivas. Implementado con HTML5, CSS3 y JavaScript vanilla.
+            </div>
+            <div class="cta-projects">
+                <button class="bookmark-projects">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" d="M6.32 2.577a49.255 49.255 0 0111.36 0c1.497.174 2.57 1.46 2.57 2.93V21a.75.75 0 01-1.085.67L12 18.089l-7.165 3.583A.75.75 0 013.75 21V5.507c0-1.47 1.073-2.756 2.57-2.93z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+                <button class="discover-projects">Ver en GitHub</button>
+            </div>
+        </div>
+
+        <div class="pagination-projects" id="pagination-projects">
+            <div class="arrow-projects arrow-left-projects">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                </svg>
+            </div>
+            <div class="arrow-projects arrow-right-projects">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                </svg>
+            </div>
+            <div class="progress-sub-container-projects">
+                <div class="progress-sub-background-projects">
+                    <div class="progress-sub-foreground-projects"></div>
+                </div>
+            </div>
+            <div class="slide-numbers-projects" id="slide-numbers-projects"></div>
+        </div>
+
+        <div class="cover-projects"></div>
+    </section>
+    <script src="efects/galleria-scroll/script.js"></script>
+    <script src="script.js"></script>
+    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+        <div class="intro-bg"></div>
+        <img src="./img/dragon-blocker.png" alt="Dragón" class="intro-dragon intro-dragon-left"/>
+        <img src="./img/dragon-blocker.png" alt="Dragón" class="intro-dragon intro-dragon-right"/>
+        <div class="intro-center" role="button" aria-label="Haz click para iniciar">
+            <img src="./img/circulo-2.png" alt="Anillo" class="intro-ring"/>
+            <img src="./img/medallo-oro.png" alt="Medallón" class="intro-medal"/>
+        </div>
+    </div>
+
+    <div id="scene2" class="scene2-overlay" aria-hidden="true">
+        <div class="s2-bg">
+            <img src="./img/cielo.png" alt="Cielo" class="s2-sky"/>
+            <img src="./img/quingdao-1.png" alt="Qingdao" class="s2-city"/>
+        </div>
+        <img src="./img/nubes-2.png" alt="Nubes puerta izquierda" class="s2-cloud2 s2-cloud2-left"/>
+        <img src="./img/nubes-2.png" alt="Nubes puerta derecha" class="s2-cloud2 s2-cloud2-right"/>
+        <h2 class="s2-title" aria-label="Qingdao">QINGDAO</h2>
+        <div class="s2-flash"></div>
+        <div class="s2-white"></div>
+    </div>
+    <div id="white-overlay" class="white-overlay"></div>
+</body>
+</html>

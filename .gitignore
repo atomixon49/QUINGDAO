@@ -1,0 +1,15 @@
+# Project-specific ignores
+secciones.txt
+scriptp.js
+efecs/
+efecst/
+efects/
+
+# Keep empty folders if needed
+!.gitkeep
+
+# Common OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
